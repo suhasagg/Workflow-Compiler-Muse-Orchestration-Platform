@@ -1,0 +1,27 @@
+services:
+  workflow:
+    build: .
+    env_file: .env
+    ports: ["8090:8090"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: workflow
+      POSTGRES_PASSWORD: workflow
+      POSTGRES_DB: workflow
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U workflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: ["redisdata:/data"]
+volumes:
+  pgdata:
+  redisdata:

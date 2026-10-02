@@ -1,0 +1,13 @@
+{
+  "name":"engineering-brief",
+  "goal":"Collect repository and issue data and join it into an engineering briefing context",
+  "nodes":[
+    {"id":"github","kind":"tool","description":"Search GitHub","tool":"github.search","arguments":{"query":"is:open"}},
+    {"id":"jira","kind":"tool","description":"Search Jira","tool":"jira.search","arguments":{"jql":"status != Done"}},
+    {"id":"join","kind":"join","description":"Join results"}
+  ],
+  "edges":[
+    {"source":"github","target":"join","when":"success"},
+    {"source":"jira","target":"join","when":"success"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name":"conditional-demo",
+  "goal":"Demonstrate a safe condition branch",
+  "nodes":[
+    {"id":"prepare","kind":"transform","description":"Prepare context","expression":"identity"},
+    {"id":"has_data","kind":"condition","description":"Check data","expression":"nonempty"},
+    {"id":"join","kind":"join","description":"Join"}
+  ],
+  "edges":[
+    {"source":"prepare","target":"has_data","when":"success"},
+    {"source":"has_data","target":"join","when":"true"}
+  ]
+}

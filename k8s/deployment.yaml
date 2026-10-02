@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: workflow-compiler}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: workflow-compiler}}
+  template:
+    metadata: {labels: {app: workflow-compiler}}
+    spec:
+      securityContext: {runAsNonRoot: true}
+      containers:
+      - name: workflow
+        image: workflow-compiler:1.0.0
+        ports: [{containerPort: 8090}]
+        readinessProbe: {httpGet: {path: /health/ready, port: 8090}, initialDelaySeconds: 5}
+        livenessProbe: {httpGet: {path: /health/live, port: 8090}, initialDelaySeconds: 10}
+        resources:
+          requests: {cpu: "250m", memory: "256Mi"}
+          limits: {cpu: "2", memory: "1Gi"}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: workflow-compiler}
+spec:
+  selector: {app: workflow-compiler}
+  ports: [{port: 80,targetPort: 8090}]
