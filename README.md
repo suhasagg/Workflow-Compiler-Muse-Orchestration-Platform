@@ -3575,3 +3575,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No actual Meta API execution or measured runtime SLA claimed.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Typed Copilot-style workflow compilation and Azure-hosted execution.** Reuse app/models.py, compiler.py, validator.py, executor.py, gateway.py, checkpoint.py, approvals.py and observability.py. Add Microsoft-specific tool contracts, not arbitrary model-generated executable code.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Copilot goal to typed workflow IR
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Copilot goal to typed workflow IR](docs/graphics/microsoft-azure/01-copilot-goal-to-typed-workflow-ir.svg)
+
+**Concept and step-by-step workflow:** Convert user goal into typed tool, transform, condition, join and approval nodes; validate edges, schema and effects before execution.
+
+**Diagram reading guide:** Natural-language business goal → Compile WorkflowSpec; Compile WorkflowSpec → Validate typed DAG; Validate typed DAG → Bind tool contracts; Bind tool contracts → Run. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse compiler.py and validator.py; register approved Work IQ/Graph/Power Platform capability hints with explicit input/output contracts.
+
+**Expected outputs, failure handling and validation:** Reject cycle, missing node and unknown tool; no unapproved mutation.
+
+### 02. Parallel briefing workflow
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Parallel briefing workflow](docs/graphics/microsoft-azure/02-parallel-briefing-workflow.svg)
+
+**Concept and step-by-step workflow:** Schedule independent read tasks concurrently; join required outputs with compatible event IDs and source permissions before synthesis.
+
+**Diagram reading guide:** Meeting brief → Calendar read; Meeting brief → Authorized file search; Meeting brief → Mail context; Calendar read → Join evidence; Authorized file search → Join evidence; Mail context → Join evidence. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse executor.py independent-node concurrency and join semantics; integrate approved MCP/REST reads through gateway.py.
+
+**Expected outputs, failure handling and validation:** Slow branch must complete or report explicit failure; no unsupported final briefing.
+
+### 03. Conditional enterprise approval path
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Conditional enterprise approval path](docs/graphics/microsoft-azure/03-conditional-enterprise-approval-path.svg)
+
+**Concept and step-by-step workflow:** Evaluate deterministic condition and route to safe read or approval path; only selected branches execute. Join handles skipped branches explicitly.
+
+**Diagram reading guide:** Requested action → Risk condition; Risk condition → Read-only route; Risk condition → Review route; Read-only route → Typed disposition; Review route → Typed disposition. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse conditions, expressions.py and typed edge semantics; add Microsoft connector effect classification and human approval payload schema.
+
+**Expected outputs, failure handling and validation:** Test false condition and blocked dependency; no accidental execution of unselected branch.
+
+### 04. Redis checkpoint and resume
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Redis checkpoint and resume](docs/graphics/microsoft-azure/04-redis-checkpoint-and-resume.svg)
+
+**Concept and step-by-step workflow:** Persist node state before waiting, reload checkpoint on restart, validate payload and workflow version before resume. Keep completed effects immutable.
+
+**Diagram reading guide:** Run ID → Persist node status; Persist node status → Approval waiting; Approval waiting → Restart and reload; Restart and reload → Resume eligible node. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse checkpoint.py and approvals.py; evaluate Azure-managed Redis persistence/recovery configuration or durable store extension explicitly.
+
+**Expected outputs, failure handling and validation:** No stale approval, lost decision or duplicate node execution in recovery fixtures.
+
+### 05. Gateway deadlines and safe retry
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Gateway deadlines and safe retry](docs/graphics/microsoft-azure/05-gateway-deadlines-and-safe-retry.svg)
+
+**Concept and step-by-step workflow:** Set timeout per node within run deadline, honor retry safety and provider throttling, stop when remaining budget exhausted. Uncertain writes require reconciliation.
+
+**Diagram reading guide:** Node invocation → Deadline budget; Deadline budget → Retryable read error; Retryable read error → Bounded backoff; Bounded backoff → Result or failure. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse executor retry/idempotency and gateway.py; map Microsoft provider retry and correlation semantics to typed errors.
+
+**Expected outputs, failure handling and validation:** Rate-limit exhaustion and timeout remain explicit; no blind retry of send/update.
+
+### 06. Workflow compilation and execution tests
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Workflow compilation and execution tests](docs/graphics/microsoft-azure/06-workflow-compilation-and-execution-tests.svg)
+
+**Concept and step-by-step workflow:** Compile synthetic business goals, compare typed IR, execute against scripted Microsoft tools and verify expected ordering, scope and effects.
+
+**Diagram reading guide:** Golden plan → DAG validity; Golden plan → Join and condition checks; Golden plan → Approval and replay; DAG validity → Release decision; Join and condition checks → Release decision; Approval and replay → Release decision. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend test_compiler.py/test_validator.py and executor fixtures with mock Microsoft resource operations; optional Azure Monitor export.
+
+**Expected outputs, failure handling and validation:** No native Copilot Studio or Power Automate deployment implied; gate on deterministic orchestration.
+
+References: [Azure architecture center](https://learn.microsoft.com/en-us/azure/architecture/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
