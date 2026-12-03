@@ -3471,3 +3471,107 @@ The Connector Gateway supplies authority and isolation.
 The Memory Server supplies continuity.
 
 Together they turn a conversational agent into a controllable long-running orchestration platform.
+
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Compiled Meta business workflows with deterministic execution.** Reuse app/models.py, compiler.py, validator.py, executor.py, gateway.py, checkpoint.py and approvals.py. Add typed Meta report and message-draft capabilities through governed Connector Gateway.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Natural language to business IR
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Natural language to business IR](docs/graphics/meta-facebook/01-natural-language-to-business-ir.svg)
+
+**Concept and step-by-step workflow:** Compile goal into typed nodes and edges rather than executable model-generated code; validate graph, tool effects and dependencies before starting.
+
+**Diagram reading guide:** Business goal → Compile typed WorkflowSpec → Static DAG validator → Resolve tool contracts → Durable execution. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse compiler.py and validator.py; add approved Meta capability hints and explicit result schemas.
+
+**Expected outputs, failure handling and validation:** Reject cycles, unknown tools and undeclared mutation.
+
+### 02. Parallel campaign report workflow
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Parallel campaign report workflow](docs/graphics/meta-facebook/02-parallel-campaign-report-workflow.svg)
+
+**Concept and step-by-step workflow:** Schedule independent read nodes concurrently, wait at join, reconcile metric grain/attribution/currency, then summarize with evidence.
+
+**Diagram reading guide:** Account-scoped run → Read ad-set report; Account-scoped run → Read placement report; Read ad-set report → Join compatible metrics; Read placement report → Join compatible metrics; Join compatible metrics → Reviewed summary. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse executor.py concurrent independent nodes and join semantics; add gateway tool contracts for Meta read adapters.
+
+**Expected outputs, failure handling and validation:** Incompatible report or failed predecessor prevents complete summary.
+
+### 03. Conditional business support flow
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Conditional business support flow](docs/graphics/meta-facebook/03-conditional-business-support-flow.svg)
+
+**Concept and step-by-step workflow:** Normalize authorized event, route on validated intent condition, execute correct read branch and prepare draft only when policy allows.
+
+**Diagram reading guide:** Inbound business event → Validate metadata; Validate metadata → Catalog inquiry; Validate metadata → Support inquiry; Catalog inquiry → Policy condition; Support inquiry → Policy condition; Policy condition → Draft handoff. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse condition nodes, expressions.py and typed edges; webhook ingress is a proposed separate adapter.
+
+**Expected outputs, failure handling and validation:** Unknown condition routes to clarification/handoff; no automatic outbound message.
+
+### 04. Workflow IR contract matrix
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Workflow IR contract matrix](docs/graphics/meta-facebook/04-workflow-ir-contract-matrix.svg)
+
+**Concept and step-by-step workflow:** Define every node's typed inputs, dependencies, condition and failure handling before execution; preserve policy metadata in compiled IR.
+
+**Diagram reading guide:** Independent dimensions: Node kind; Input schema; Success or failure edge; Condition expression; Timeout and retry; Idempotency key. No measured values are implied.
+
+**How to adapt the current repository:** Reuse WorkflowSpec and validator; add capability-specific Meta resource/account fields with explicit allowlist.
+
+**Expected outputs, failure handling and validation:** Test missing node, invalid condition and unbounded retry; reject before runtime.
+
+### 05. Approval checkpoint lifecycle
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Approval checkpoint lifecycle](docs/graphics/meta-facebook/05-approval-checkpoint-lifecycle.svg)
+
+**Concept and step-by-step workflow:** Persist exact proposal and checkpoint before pausing; resume only under same run and approved payload, revalidate current authorization.
+
+**Diagram reading guide:** Run persisted → Draft generated → Approval waiting → Restart and resume → Manual handoff. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse Redis checkpoints and approvals.py; future message send needs reconciliation and durable provider correlation.
+
+**Expected outputs, failure handling and validation:** Test restart during approval and changed payload; no live send.
+
+### 06. Retry and uncertain effects
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Retry and uncertain effects](docs/graphics/meta-facebook/06-retry-and-uncertain-effects.svg)
+
+**Concept and step-by-step workflow:** Retry transient reads within limits; distinguish uncertain external writes and reconcile before possible retry. Persist attempts and deadline.
+
+**Diagram reading guide:** Node failure → Classify error → Bounded backoff → Reconcile ambiguous effect → Continue or fail. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse executor retry/timeout and per-run/node idempotency; add provider-specific status handling for future approved effects.
+
+**Expected outputs, failure handling and validation:** Rate limit exhaustion and unknown send status stop safely; no duplicate action.
+
+### 07. Gateway capability isolation
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Gateway capability isolation](docs/graphics/meta-facebook/07-gateway-capability-isolation.svg)
+
+**Concept and step-by-step workflow:** Executor submits typed capability ID and scope, gateway resolves approved provider manifest and validates effect policy, then returns bounded evidence.
+
+**Diagram reading guide:** Workflow executor → Connector Gateway; Connector Gateway → Meta report tool; Connector Gateway → Catalog read tool; Connector Gateway → Draft tool; Connector Gateway → Policy and audit. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse gateway.py/JWT scopes and existing Connector Gateway integration; register proposed Meta tool contracts separately.
+
+**Expected outputs, failure handling and validation:** No arbitrary Graph URL or token in model context; unauthorized call rejected.
+
+### 08. Workflow validation suite
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Workflow validation suite](docs/graphics/meta-facebook/08-workflow-validation-suite.svg)
+
+**Concept and step-by-step workflow:** Use synthetic report and business event workflows, mock gateway, assert node ordering, deterministic outputs and side-effect absence.
+
+**Diagram reading guide:** Independent dimensions: DAG acyclicity; Join barrier; Condition routing; Retry bound; Tenant checkpoint; Approval integrity. No measured values are implied.
+
+**How to adapt the current repository:** Extend test_compiler.py, test_validator.py and executor tests with specific provider fixtures.
+
+**Expected outputs, failure handling and validation:** No actual Meta API execution or measured runtime SLA claimed.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
