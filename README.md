@@ -3655,3 +3655,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No native Copilot Studio or Power Automate deployment implied; gate on deterministic orchestration.
 
 References: [Azure architecture center](https://learn.microsoft.com/en-us/azure/architecture/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Compiled studio production workflow IR.** Reuse typed WorkflowSpec, compiler, validator, executor, conditions, joins, checkpoints and approval. Add media capability contracts rather than model-generated executable scripts.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Studio request compilation
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Studio request compilation](docs/graphics/netflix/01-studio-request-compilation.svg)
+
+**Concept and step-by-step architecture:** Compile editorial or media-processing goal into typed nodes, dependencies and required output artifacts; reject unsupported capabilities before executing.
+
+**Diagram reading guide:** Production goal → Typed media WorkflowSpec; Typed media WorkflowSpec → Static DAG validation; Static DAG validation → Capability binding; Capability binding → Durable run. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse app/compiler.py, validator.py and models.py; add shot analysis, package validation and draft-review capability contracts.
+
+**Expected outputs, failure handling and validation:** Reject cycles, unknown tool and undeclared write; no live Netflix service.
+
+### 02. Shot analysis concurrent DAG
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Shot analysis concurrent DAG](docs/graphics/netflix/02-shot-analysis-concurrent-dag.svg)
+
+**Concept and step-by-step architecture:** Dispatch independent typed nodes on one asset revision, enforce join completion and validate output schema and source digest before next stage.
+
+**Diagram reading guide:** Pinned asset digest → Visual metadata tool; Pinned asset digest → Audio metadata tool; Visual metadata tool → Join validated outputs; Audio metadata tool → Join validated outputs; Join validated outputs → Reviewable manifest. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse executor.py parallel execution and join; add media-specific input/output models and deterministic artifact-reference checks.
+
+**Expected outputs, failure handling and validation:** Slow branch cannot be skipped; invalid output blocks manifest.
+
+### 03. Conditional media review routing
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Conditional media review routing](docs/graphics/netflix/03-conditional-media-review-routing.svg)
+
+**Concept and step-by-step architecture:** Use deterministic condition to route accepted package or revision request; only selected branch executes. Keep skipped branch distinct from failure.
+
+**Diagram reading guide:** Validated artifact → Technical quality condition; Technical quality condition → Pass route; Technical quality condition → Revision route; Pass route → Typed outcome; Revision route → Typed outcome. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse condition nodes and expressions.py; define technical quality predicates and revision limits outside model.
+
+**Expected outputs, failure handling and validation:** Test invalid predicate and false branch; no unapproved publication.
+
+### 04. Version-bound editorial approval
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Version-bound editorial approval](docs/graphics/netflix/04-version-bound-editorial-approval.svg)
+
+**Concept and step-by-step architecture:** Bind reviewer to exact asset and destination; persist approval pause and revalidate current revision and rights on resume.
+
+**Diagram reading guide:** Proposed export → Exact artifact digest; Exact artifact digest → Approval pause; Approval pause → Checkpoint restore; Checkpoint restore → Resume or deny. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse checkpoint.py and approvals.py; add media digest and expiry to existing approval contract.
+
+**Expected outputs, failure handling and validation:** Changed digest requires new review; test restart and duplicate signal.
+
+### 05. Tool gateway and media retry
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Tool gateway and media retry](docs/graphics/netflix/05-tool-gateway-and-media-retry.svg)
+
+**Concept and step-by-step architecture:** Enforce per-node deadline and scope; retry safe reads or deterministic idempotent transforms only, reconcile ambiguous external writes before repeat.
+
+**Diagram reading guide:** Typed activity → Gateway scope; Gateway scope → Read or transform attempt; Read or transform attempt → Outcome reconciliation; Outcome reconciliation → Retry or terminal. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse gateway.py and executor retry semantics; register approved local media tools with explicit effects and output digest.
+
+**Expected outputs, failure handling and validation:** No arbitrary shell or unbounded encoding; reject unknown effect.
+
+### 06. Studio compiler regression
+
+![Workflow-Compiler-Muse-Orchestration-Platform: Studio compiler regression](docs/graphics/netflix/06-studio-compiler-regression.svg)
+
+**Concept and step-by-step architecture:** Compile synthetic production tasks and compare expected IR, dependency order, effects and approval transitions against scripted tools.
+
+**Diagram reading guide:** Golden production goals → DAG validity; Golden production goals → Join and branch checks; Golden production goals → Approval replay; DAG validity → Release verdict; Join and branch checks → Release verdict; Approval replay → Release verdict. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend compiler/validator/executor tests with media fixtures, retain existing Muse and Microsoft galleries.
+
+**Expected outputs, failure handling and validation:** No Netflix workflow parity or deployed integration.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/production-media-management-transforming-media-workflows-by-leveraging-the-cloud-1174699e4a08). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
